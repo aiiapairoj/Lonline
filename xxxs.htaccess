@@ -1,0 +1,22 @@
+Options -Indexes
+RewriteEngine On
+
+# block direct access to config / database
+RewriteRule ^(config|database|includes)/.*\.(php|sql|md|env)$ - [F,L]
+
+# block dotfiles
+RewriteRule (^|/)\. - [F,L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# disable PHP execution in uploads
+<Directory "uploads">
+    php_flag engine off
+    AddType text/plain .php .php3 .phtml .pht
+</Directory>

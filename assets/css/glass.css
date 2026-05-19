@@ -1,0 +1,162 @@
+/* ============================================================
+   Lonline - Glassmorphism Styles
+   ============================================================ */
+
+:root { color-scheme: light dark; }
+html, body { font-family: 'Prompt', system-ui, -apple-system, sans-serif; }
+
+/* Smooth bg transition on theme toggle */
+body { transition: background 0.4s ease; }
+
+/* ===== Glass Surfaces ===== */
+.glass-card {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.10), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.dark .glass-card {
+  background: rgba(15,23,42,0.55);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.glass-bar {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.dark .glass-bar {
+  background: rgba(15,23,42,0.55);
+}
+
+.glass-btn {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.glass-btn:hover {
+  background: rgba(255,255,255,0.75);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59,130,246,0.15);
+}
+.dark .glass-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #e2e8f0;
+}
+.dark .glass-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.glass-input {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s;
+}
+.glass-input:focus {
+  background: rgba(255,255,255,0.85);
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+.dark .glass-input {
+  background: rgba(15,23,42,0.5);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #f1f5f9;
+}
+.dark .glass-input:focus {
+  background: rgba(15,23,42,0.75);
+  border-color: rgba(96,165,250,0.6);
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.18);
+}
+.dark .glass-input::placeholder { color: #64748b; }
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  color: #fff;
+  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px rgba(59,130,246,0.35);
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,0.45); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-success { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 4px 14px rgba(16,185,129,0.35); }
+.btn-danger  { background: linear-gradient(135deg,#ef4444,#dc2626); box-shadow: 0 4px 14px rgba(239,68,68,0.35); }
+
+.btn-ghost {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.75rem;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #334155;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.75); }
+.dark .btn-ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10); color: #e2e8f0; }
+.dark .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+/* ===== Sidebar collapsed ===== */
+.sidebar.collapsed { width: 5rem; }
+.sidebar.collapsed .nav-label { display: none; }
+.sidebar.collapsed .nav-item { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+
+/* ===== Tables ===== */
+.glass-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.glass-table thead th {
+  background: rgba(255,255,255,0.35);
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+.dark .glass-table thead th { background: rgba(15,23,42,0.4); color: #94a3b8; border-color: rgba(255,255,255,0.08); }
+.glass-table tbody td { padding: 0.9rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.3); font-size: 0.875rem; }
+.dark .glass-table tbody td { border-color: rgba(255,255,255,0.06); }
+.glass-table tbody tr { transition: background 0.15s; }
+.glass-table tbody tr:hover { background: rgba(255,255,255,0.3); }
+.dark .glass-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+
+/* ===== Modal ===== */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(15,23,42,0.6);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+.modal-backdrop.hidden { display: none; }
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+@keyframes slideUp { from {opacity:0; transform: translateY(20px)} to {opacity:1; transform: translateY(0)} }
+.modal-content { animation: slideUp 0.25s ease; max-width: 36rem; width: 100%; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.6); }
+
+/* ===== Animations ===== */
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* ===== Print friendly ===== */
+@media print {
+  aside, header, .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .glass-card { background: white !important; border: 1px solid #ddd !important; box-shadow: none !important; }
+}
